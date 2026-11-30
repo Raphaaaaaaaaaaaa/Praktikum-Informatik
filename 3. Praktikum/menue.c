@@ -34,14 +34,16 @@ int main(void) {
             case 4:
                 a = getEingabeDouble("Dividend:\n");
                 b = getEingabeDouble("Divisor:\n");
-                if (b == 0) {
+                int fehler;
+                double ergebnis = dividiere(a, b, &fehler);
+                if (fehler) {
                     printf("Eine Division durch 0 ist nicht moeglich!\n");
                 } else {
-                    printf("Quotient: %.2lf\n", dividiere(a,b));
+                    printf("Quotient: %.2lf\n", ergebnis);
                 }
                 break;
             case 5:
-                c = getEingabe("Fakultaet von:\n", 1, 19);
+                c = getEingabe("Fakultaet von:\n", 1, 12);
                 printf("%-10s %-10s\n", "Iterativ", "Rekursiv");
                 printf("%-10d %-10d\n", fakultaet(c), fakultaet_rekursiv(c));
                 break;
@@ -49,11 +51,12 @@ int main(void) {
                 c = getEingabe("Fibonacci-Zahl:\n", 1, 46);
                 long start = clock();
                 int iterativ = fibonacci_iterativ(c);
-                long iterativ_zeit = clock() - start;
+                long iterativ_zeit = (clock() - start) * 1000 / CLOCKS_PER_SEC;
 
                 start = clock();
                 int rekursiv = fibonacci_rekursiv(c);
-                long rekursiv_zeit = clock() - start;
+                long rekursiv_zeit = (clock() - start) * 1000 / CLOCKS_PER_SEC;
+                printf("%-10s %-10s %-10s %-10s %-10s\n", "Nummer", "Iterativ", "Iterativ-Zeit", "Rekursiv", "Rekursiv-Zeit");
                 printf("%-10d %-10d %-10ld %-10d %-10ld\n", c, iterativ, iterativ_zeit, rekursiv, rekursiv_zeit);
                 break;
             case 7:
@@ -69,7 +72,6 @@ int main(void) {
                     long rekursiv_zeit = clock() - start;
                     printf("%-10d %-10d %-10ld %-10d %-10ld\n", i, iterativ, iterativ_zeit, rekursiv, rekursiv_zeit);
                 }
-                break;
                 break;
             case 8:
                 printf("Auf Wiedersehen!");

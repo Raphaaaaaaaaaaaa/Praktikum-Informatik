@@ -4,7 +4,7 @@
 double addiere(double a, double b);
 double subtrahiere(double a, double b);
 double multipliziere(double a, double b);
-double dividiere(double a, double b);
+double dividiere(double a, double b, int *fehler);
 int fakultaet(int n);
 int fakultaet_rekursiv(int n);
 int fibonacci_iterativ(int n);
