@@ -51,10 +51,8 @@ int fibonacci_rekursiv(int n) {
     if (n == 0) { // Falls n=0
         return 0; // 0 zurückgeben
     }
-
     if (n == 1) { // Falls n=1
         return 1; // 1 zurückgeben
     }
-
     return fibonacci_rekursiv(n - 2) + fibonacci_rekursiv(n - 1); // Die letzten beiden Fibonacci-Zahlen addieren und zurückgeben
 }
