@@ -46,17 +46,35 @@ int main(void) {
             case 5:
                 c = getEingabe("Fakultaet von:\n", 1, 12);
                 printf("%-10s %-10s\n", "Iterativ", "Rekursiv");
-                printf("%-10d %-10d\n", fakultaet(c), fakultaet_rekursiv(c));
+                int fakultaet_iterativ = fakultaet(c);
+                if (fakultaet_iterativ == -1) {
+                    puts("Fehlerhafte Eingabe!");
+                    break;
+                }
+                int fakultaet_rekursiv = fibonacci_rekursiv(c);
+                if (fakultaet_rekursiv == -1) {
+                    puts("Fehlerhafte Eingabe!");
+                    break;
+                }
+                printf("%-10d %-10d\n", fakultaet_iterativ, fakultaet_rekursiv);
                 break;
             case 6:
                 c = getEingabe("Fibonacci-Zahl:\n", 1, 46);
                 long start = clock();
                 int iterativ = fibonacci_iterativ(c);
                 long iterativ_zeit = (clock() - start) * 1000 / CLOCKS_PER_SEC;
+                if (iterativ == -1) {
+                    puts("Fehlerhafte Eingabe!");
+                    break;
+                }
 
                 start = clock();
                 int rekursiv = fibonacci_rekursiv(c);
                 long rekursiv_zeit = (clock() - start) * 1000 / CLOCKS_PER_SEC;
+                if (rekursiv == -1) {
+                    puts("Fehlerhafte Eingabe!");
+                    break;
+                }
                 printf("%-15s %-15s %-15s %-15s %-15s\n", "Nummer", "Iterativ", "Iterativ-Zeit", "Rekursiv", "Rekursiv-Zeit");
                 printf("%-15d %-15d %-15ld %-15d %-15ld\n", c, iterativ, iterativ_zeit, rekursiv, rekursiv_zeit);
                 break;

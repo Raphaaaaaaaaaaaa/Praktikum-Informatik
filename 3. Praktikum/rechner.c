@@ -1,58 +1,112 @@
+/**
+ * @brief Addiert zwei Doubles
+ * @param a Erster Summand
+ * @param b Zweiter Summand
+ * @return Ergebnis der Berechnung als Double
+ */
 double addiere(double a, double b) {
-    return a + b; // Gibt a plus b zurück
+    return a + b;
 }
 
+/**
+ * @brief Subtrahiert zwei Doubles
+ * @param a Minuend
+ * @param b Subtrahend
+ * @return Ergebnis der Berechnung als Double
+ */
 double subtrahiere(double a, double b) {
-    return a - b; // Gibt a minus b zurück
+    return a - b;
 }
 
+/**
+ * @brief Multipliziert zwei Doubles
+ * @param a Erster Faktor
+ * @param b Zweiter Faktor
+ * @return Ergebnis der Berechnung als Double
+ */
 double multipliziere(double a, double b) {
-    return a * b; // Gibt a mal b zurück
+    return a * b;
 }
 
+/**
+ * @brief Dividiert zwei Doubles
+ * @param a Dividend
+ * @param b Divisor
+ * @return Ergebnis der Berechnung als Double
+ */
 double dividiere(double a, double b, int *fehler) {
-    if (b == 0) { // Falls b=0
-        *fehler = 1; // Fehler (Division durch 0)
-        return 0; // Gebe 0 zurück
+    if (b == 0) {
+        *fehler = 1;
+        return 0;
     }
-    *fehler = 0; // Kein Fehler
-    return a / b; // Gibt a geteilt durch b zurück
+    *fehler = 0;
+    return a / b;
 }
 
-// Funktioniert bis Fakultät von 12. Ab 13 über dem Integer Limit.
-
+/**
+ * @brief Berechnet die Fakultät von n iterativ. Nur bis 12! möglich
+ * @param n Argument der Fakultät
+ * @return Ergebnis der Berechnung als Integer. -1 für eine falsche Eingabe
+ */
 int fakultaet(int n) {
-    int ergebnis = 1; // Variable zum speichern des aktuellen Wertes
-    for (int i = n; i > 0; i--) { // Wiederholung anhand der Eingabe
-        ergebnis = ergebnis * i; // Jedes Mal mit dem Faktor multiplizieren
+    if (n < 0 || n > 12) {
+        return -1;
     }
-    return ergebnis; // Ergebnis zurückgeben
+    int ergebnis = 1;
+    for (int i = n; i > 0; i--) {
+        ergebnis = ergebnis * i;
+    }
+    return ergebnis;
 }
 
+/**
+ * @brief Berechnet die Fakultät von n rekursiv. Nur bis 12! möglich
+ * @param n Argument der Fakultät
+ * @return Ergebnis der Berechnung als Integer. -1 für eine falsche Eingabe
+ */
 int fakultaet_rekursiv(int n) {
-    if (n <= 1) { // Falls n <= 1 ("maximale Tiefe erreicht")
-        return 1; // 1 Zurückgeben -> Anfang der Berechnung
+    if (n < 0 || n > 12) {
+        return -1;
     }
-    return fakultaet_rekursiv(n - 1) * n; // Zurückgeben aller vorherigen Schritte multipliziert mit dem eigenen Faktor
+    if (n <= 1) {
+        return 1;
+    }
+    return fakultaet_rekursiv(n - 1) * n;
 }
 
+/**
+ * @brief Berechnet die n-te Fibonacci Zahl iterativ. Nur bis 46 möglich
+ * @param n Stelle der Fibonacci-Zahl
+ * @return Ergebnis der Berechnung als Integer. -1 für eine falsche Eingabe
+ */
 int fibonacci_iterativ(int n) {
-    int ergebnis = 0; // Anfangswert und Rückgabewert
-    int aktuell = 1; // Aktueller Wert
-
-    for (int i = 0; i < n; i++) { // Wiederhole n-mal
-        aktuell = aktuell + ergebnis; // Aktuellen Wert um letztes Ergebnis erhöhen
-        ergebnis = aktuell - ergebnis; // Ergebnis auf den letzten aktuellen Wert setzen
+    if (n < 0 || n > 46) {
+        return -1;
     }
-    return ergebnis; // Ergebnis zurückgeben
+    int ergebnis = 0;
+    int aktuell = 1;
+
+    for (int i = 0; i < n; i++) {
+        aktuell = aktuell + ergebnis;
+        ergebnis = aktuell - ergebnis;
+    }
+    return ergebnis;
 }
 
+/**
+ * @brief Berechnet die n-te Fibonacci Zahl iterativ. Nur bis 46 möglich
+ * @param n Stelle der Fibonacci-Zahl
+ * @return Ergebnis der Berechnung als Integer. -1 für eine falsche Eingabe
+ */
 int fibonacci_rekursiv(int n) {
-    if (n == 0) { // Falls n=0
-        return 0; // 0 zurückgeben
+    if (n < 0 || n > 46) {
+        return -1;
     }
-    if (n == 1) { // Falls n=1
-        return 1; // 1 zurückgeben
+    if (n == 0) {
+        return 0;
     }
-    return fibonacci_rekursiv(n - 2) + fibonacci_rekursiv(n - 1); // Die letzten beiden Fibonacci-Zahlen addieren und zurückgeben
+    if (n == 1) {
+        return 1;
+    }
+    return fibonacci_rekursiv(n - 2) + fibonacci_rekursiv(n - 1);
 }
