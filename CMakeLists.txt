@@ -14,5 +14,5 @@ add_executable(Praktikum2
 add_executable(Praktikum3
         "3. Praktikum/menue.c"
         "3. Praktikum/werkzeuge.c"
-        "3. Praktikum/rechenmodul.c"
+        "3. Praktikum/rechner.c"
 )

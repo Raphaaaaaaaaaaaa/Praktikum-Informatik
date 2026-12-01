@@ -3,7 +3,7 @@
 #include <time.h>
 
 #include "werkzeuge.h"
-#include "rechenmodul.h"
+#include "rechner.h"
 
 double a;
 double b;
