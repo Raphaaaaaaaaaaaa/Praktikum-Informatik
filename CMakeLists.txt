@@ -16,3 +16,12 @@ add_executable(Praktikum3
         "3. Praktikum/werkzeuge.c"
         "3. Praktikum/rechner.c"
 )
+
+add_executable(Praktikum4
+        "4. Praktikum/noten.c"
+        "4. Praktikum/werkzeuge.c"
+)
+
+add_executable(Praktikum4Caesar
+        "4. Praktikum/caesar.c"
+)
